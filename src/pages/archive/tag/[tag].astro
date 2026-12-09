@@ -2,7 +2,7 @@
 import ArchivePanel from '@components/ArchivePanel.astro'
 import I18nKey from '@i18n/i18nKey'
 import { i18n } from '@i18n/translation'
-import MainGridLayout from '@layouts/MainGridLayout.astro'
+import ProfileLayout from '@layouts/ProfileLayout.astro'
 import { getSortedPosts } from '@utils/content-utils'
 
 export async function getStaticPaths() {
@@ -27,6 +27,7 @@ export async function getStaticPaths() {
 const tag = Astro.params.tag as string
 ---
 
-<MainGridLayout title={i18n(I18nKey.archive)} description={i18n(I18nKey.archive)}>
+<ProfileLayout title={i18n(I18nKey.archive)} description={i18n(I18nKey.archive)}>
+    <header class="intro"><h1>アーカイブ</h1></header>
     <ArchivePanel tags={[tag]}></ArchivePanel>
-</MainGridLayout>
+</ProfileLayout>

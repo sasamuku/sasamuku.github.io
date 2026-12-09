@@ -25,7 +25,7 @@ export const GET: APIRoute = async ({ site }) => {
     lines.push('', '## Blog Posts', '')
     for (const post of posts) {
       lines.push(
-        `- [${post.data.title}](${new URL(`/posts/${post.slug}/`, siteUrl).href})`,
+        `- [${post.data.title}](${new URL(`/posts/${post.id}/`, siteUrl).href})`,
       )
     }
   }

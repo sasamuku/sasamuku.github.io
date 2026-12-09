@@ -1,22 +1,19 @@
 ---
-
-import MainGridLayout from '../layouts/MainGridLayout.astro'
-
-import { getEntry } from 'astro:content'
+import { getEntry, render } from 'astro:content'
+import { Image } from 'astro:assets'
 import Markdown from '@components/misc/Markdown.astro'
-import I18nKey from '../i18n/i18nKey'
-import { i18n } from '../i18n/translation'
+import avatar from '../assets/images/avatar.png'
+import { profileConfig } from '@/config'
+import ProfileLayout from '@layouts/ProfileLayout.astro'
 
-const aboutPost = await getEntry('spec', 'home')
-
-const { Content } = await aboutPost.render()
+const entry = await getEntry('spec', 'home')
+if (!entry) throw new Error('Home content is missing')
+const { Content } = await render(entry)
 ---
-<MainGridLayout title={i18n(I18nKey.home)} description={i18n(I18nKey.home)}>
-    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
-        <div class="card-base z-10 px-9 py-6 relative w-full ">
-            <Markdown class="mt-2">
-                <Content />
-            </Markdown>
-        </div>
-    </div>
-</MainGridLayout>
+<ProfileLayout title="プロフィール" description="Ryota Sasazawa のプロフィール、経歴、個人開発と技術記事。">
+  <header class="intro identity" id="about">
+    <Image src={avatar} alt="" width={112} height={112} densities={[1, 2]} loading="eager" />
+    <h1 class="name">{profileConfig.name}</h1>
+  </header>
+  <Markdown class="overview"><Content /></Markdown>
+</ProfileLayout>

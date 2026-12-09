@@ -1,18 +1,16 @@
-## About
+スタートアップでプロダクトエンジニアをしています。SRE とバックエンドを長く経験し、今は領域を絞らず、事業に必要な開発に取り組んでいます。
 
-Ryota Sasazawa ([sasamuku](https://github.com/sasamuku)) です。スタートアップでプロダクトエンジニアをしています。SRE とバックエンドの経験が長いですが、今は領域を絞らずに事業に必要とされる開発全般をすることが多いです。組織全体を強くするために構造的な課題に取り組むのも好きです。余暇でﾁｮｯﾄ個人開発もしています。
+組織全体に関わる課題を見つけて改善するのが好きです。余暇でﾁｮｯﾄ個人開発もしています。
 
-## Career
+[レジュメを読む](/resume/)
+
+## 経歴
 
 ::timeline{period="2024/08 -" org="株式会社ROUTE06" role="Lead Engineer / Software Engineer"}
 ::timeline{period="2021/04 - 2024/07" org="株式会社ZOZO" role="Backend Engineer / SRE"}
 ::timeline{period="2019/04 - 2021/03" org="KDDI株式会社" role="Infra Engineer"}
 
-## Skills
-
-![My Skills](https://skillicons.dev/icons?i=typescript,react,nextjs,nodejs,postgres,supabase,ruby,rails,go,aws,gcp,terraform,docker,kubernetes&perline=15)
-
-## Products
+## 個人開発
 
 <div class="product-grid">
 
@@ -21,7 +19,7 @@ Ryota Sasazawa ([sasamuku](https://github.com/sasamuku)) です。スタート�
 
 </div>
 
-## Selected Writing
+## 技術記事
 
 <div class="article-grid">
 
@@ -31,8 +29,10 @@ Ryota Sasazawa ([sasamuku](https://github.com/sasamuku)) です。スタート�
 
 </div>
 
-## More About Me
+## 主な技術
 
-- [職務経歴書](/resume/)
-- [取扱説明書](/instructions/)
-- [好む振る舞い](/behavior/)
+TypeScript、React、Next.js、Node.js、PostgreSQL、Supabase、Ruby、Rails、Go、AWS、GCP、Terraform、Docker、Kubernetes
+
+## 関連リンク
+
+[GitHub](https://github.com/sasamuku)　[取扱説明書](/instructions/)　[好む振る舞い](/behavior/)

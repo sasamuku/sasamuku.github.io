@@ -1,0 +1,46 @@
+---
+import { url } from '@utils/url-utils'
+---
+<details class="site-search" data-pagefind-ignore>
+  <summary>検索</summary>
+  <div class="search-panel" data-search-base={url('/pagefind/pagefind.js')}>
+    <label for="site-search-input">サイト内を検索</label>
+    <input id="site-search-input" type="search" autocomplete="off" placeholder="キーワードを入力" />
+    <p class="search-status" role="status"></p>
+    <ul class="search-results"></ul>
+  </div>
+</details>
+<script>
+  const panel = document.querySelector<HTMLElement>('.search-panel')!
+  const input = panel.querySelector('input')!
+  const status = panel.querySelector<HTMLElement>('[role="status"]')!
+  const results = panel.querySelector('ul')!
+  let request = 0
+  input.addEventListener('input', async () => {
+    const current = ++request
+    const query = input.value.trim()
+    results.replaceChildren()
+    status.textContent = ''
+    if (!query) return
+    status.textContent = '検索中…'
+    try {
+      const pagefind = await import(/* @vite-ignore */ panel.dataset.searchBase!)
+      const response = await pagefind.search(query)
+      const matches = await Promise.all(response.results.map((result: { data: () => Promise<{ url: string; meta: { title: string }; excerpt: string }> }) => result.data()))
+      if (current !== request) return
+      status.textContent = `${matches.length} 件`
+      for (const match of matches) {
+        const item = document.createElement('li')
+        const link = document.createElement('a')
+        link.href = match.url
+        link.textContent = match.meta.title
+        const excerpt = document.createElement('p')
+        excerpt.innerHTML = match.excerpt
+        item.append(link, excerpt)
+        results.append(item)
+      }
+    } catch {
+      if (current === request) status.textContent = import.meta.env.DEV ? '検索はビルド後のプレビューで利用できます。' : '検索を読み込めませんでした。再度お試しください。'
+    }
+  })
+</script>

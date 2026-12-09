@@ -1,22 +1,24 @@
 ---
-
-import MainGridLayout from '../layouts/MainGridLayout.astro'
-
-import { getEntry } from 'astro:content'
+import { getEntry, render } from 'astro:content'
 import Markdown from '@components/misc/Markdown.astro'
-import I18nKey from '../i18n/i18nKey'
-import { i18n } from '../i18n/translation'
+import ProfileLayout from '@layouts/ProfileLayout.astro'
 
-const aboutPost = await getEntry('spec', 'resume')
-
-const { Content, headings } = await aboutPost.render()
+const entry = await getEntry('spec', 'resume')
+if (!entry) throw new Error('Resume content is missing')
+const { Content, headings } = await render(entry)
 ---
-<MainGridLayout title={i18n(I18nKey.resume)} description={i18n(I18nKey.resume)} headings={headings}>
-    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
-        <div class="card-base z-10 px-9 py-6 relative w-full ">
-            <Markdown class="mt-2">
-                <Content />
-            </Markdown>
-        </div>
-    </div>
-</MainGridLayout>
+<ProfileLayout title="職務経歴書" description="Ryota Sasazawa の職務経歴、プロジェクトでの取り組み、スキル。">
+  <header class="intro">
+    <h1 id="職務経歴書">職務経歴書</h1>
+    <p>Ryota Sasazawa <span class="updated">最終更新 <time datetime={entry.data.updated}>{entry.data.updated.replaceAll('-', '/')}</time></span></p>
+  </header>
+  <details class="resume-toc">
+    <summary>目次</summary>
+    <nav aria-label="レジュメの目次">
+      {headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => (
+        <a href={`#${slug}`}>{text}</a>
+      ))}
+    </nav>
+  </details>
+  <article><Markdown><Content /></Markdown></article>
+</ProfileLayout>

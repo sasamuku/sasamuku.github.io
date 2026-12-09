@@ -1,22 +1,6 @@
-# 職務経歴書
-
-<div style="text-align: right;">
-最終更新日: 2026/07/28
-</div>
-
-|||
-|--|--|
-|GitHub|<https://github.com/sasamuku>|
-|X|<https://twitter.com/sasamuku>|
-|Blog|<https://sasamuku.hatenablog.com/>|
-|note|<https://note.com/sasamuku/>|
-|Qiita|<https://qiita.com/sasamuku>|
-|||
-
-こちらも併せてご覧ください。
-
-- [取扱説明書](/instructions/)
-- [好む振る舞い](/behavior/)
+---
+updated: "2026-07-28"
+---
 
 ## 職務要約
 
@@ -179,7 +163,6 @@ DB ビジュアル化ツール [Liam ERD](https://liambx.com/) の立ち上げ�
 |2020年03月|AWS 認定ソリューションアーキテクト – アソシエイト試験|
 |2020年05月|Python 3 エンジニア認定基礎試験          |
 |2021年02月|AWS 認定ソリューションアーキテクト – プロフェッショナル試験|
-|||
 
 ## 学歴
 
@@ -190,7 +173,6 @@ DB ビジュアル化ツール [Liam ERD](https://liambx.com/) の立ち上げ�
 |2017|3|東北大学 情報知能システム総合学科 卒業|
 |2017|4|東北大学 大学院 情報科学研究科 入学|
 |2019|3|東北大学 大学院 情報科学研究科 卒業|
-|||
 
 ## 言語
 
@@ -231,3 +213,13 @@ DB ビジュアル化ツール [Liam ERD](https://liambx.com/) の立ち上げ�
 |2026/03/03|[RLSを実戦投入するための設計判断](https://ai.acsim.app/articles/rls-production-design-decisions)|
 |2026/03/25|[GitHub Release を使って開発者体験のよいリリースフローを作る](https://ai.acsim.app/articles/release-flow-github-release-driven)|
 |2026/04/28|[人間レビューはもう不要？ AI と人間のレビューの線引きを決めた話](https://ai.acsim.app/articles/introducing-self-merge-policy)|
+
+## 関連リンク
+
+- [GitHub](https://github.com/sasamuku)
+- [X](https://twitter.com/sasamuku)
+- [Blog](https://sasamuku.hatenablog.com/)
+- [note](https://note.com/sasamuku/)
+- [Qiita](https://qiita.com/sasamuku)
+- [取扱説明書](/instructions/)
+- [好む振る舞い](/behavior/)
