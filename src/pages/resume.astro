@@ -1,6 +1,8 @@
 ---
 import { getEntry, render } from 'astro:content'
+import { profileConfig } from '@/config'
 import Markdown from '@components/misc/Markdown.astro'
+import ProfileLinks from '@components/ProfileLinks.astro'
 import ProfileLayout from '@layouts/ProfileLayout.astro'
 
 const entry = await getEntry('spec', 'resume')
@@ -10,7 +12,8 @@ const { Content, headings } = await render(entry)
 <ProfileLayout title="職務経歴書" description="Ryota Sasazawa の職務経歴、プロジェクトでの取り組み、スキル。">
   <header class="intro">
     <h1 id="職務経歴書">職務経歴書</h1>
-    <p>Ryota Sasazawa <span class="updated">最終更新 <time datetime={entry.data.updated}>{entry.data.updated.replaceAll('-', '/')}</time></span></p>
+    <p class="profile-byline">{profileConfig.name} · @{profileConfig.handle} <span class="updated">最終更新 <time datetime={entry.data.updated}>{entry.data.updated.replaceAll('-', '/')}</time></span></p>
+    <ProfileLinks />
   </header>
   <details class="resume-toc">
     <summary>目次</summary>

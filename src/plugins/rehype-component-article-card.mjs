@@ -59,7 +59,11 @@ export function ArticleCardComponent(properties) {
       nThumb,
       h('div', { class: 'ac-body' }, [
         h('div', { class: 'ac-title' }, title),
-        h('div', { class: 'ac-site' }, siteName),
+        h('div', { class: 'ac-site' }, [
+          siteName,
+          ...(properties.date ? [' · ', h('time', { dateTime: properties.date }, properties.date.replaceAll('-', '/'))] : []),
+          ...(properties.credit ? [' · ', properties.credit] : []),
+        ]),
       ]),
     ],
   )

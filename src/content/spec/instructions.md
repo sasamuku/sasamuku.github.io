@@ -4,8 +4,6 @@
 最終更新日: 2024/12/29
 </div>
 
-ref: https://github.com/konifar/about-me/blob/main/readme/取扱説明書.md
-
 ## 働く時間
 
 - 10:00 ~ 19:30

@@ -54,6 +54,7 @@ export type NavBarConfig = {
 
 export type ProfileConfig = {
   avatar?: string
+  handle: string
   name: string
   bio?: string
   links: {

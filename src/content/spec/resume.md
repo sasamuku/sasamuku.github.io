@@ -186,8 +186,12 @@ DB ビジュアル化ツール [Liam ERD](https://liambx.com/) の立ち上げ�
 
 ### iOSアプリ個人開発
 
-- [掃除管理アプリ - キレイイネ](https://apps.apple.com/jp/app/%E6%8E%83%E9%99%A4%E7%AE%A1%E7%90%86%E3%82%A2%E3%83%97%E3%83%AA-%E3%82%AD%E3%83%AC%E3%82%A4%E3%82%A4%E3%83%8D/id6747911828)
-- [疲労記録アプリ - calmo](https://apps.apple.com/jp/app/%E7%96%B2%E5%8A%B4%E7%AE%A1%E7%90%86%E3%82%A2%E3%83%97%E3%83%AA-calmo/id6753157576)
+<div class="product-grid">
+
+::product{name="キレイイネ" desc="掃除管理アプリ" emoji="🧹" hue="150" url="https://apps.apple.com/jp/app/%E6%8E%83%E9%99%A4%E7%AE%A1%E7%90%86%E3%82%A2%E3%83%97%E3%83%AA-%E3%82%AD%E3%83%AC%E3%82%A4%E3%82%A4%E3%83%8D/id6747911828"}
+::product{name="calmo" desc="疲労記録アプリ" emoji="🌙" hue="280" url="https://apps.apple.com/jp/app/%E7%96%B2%E5%8A%B4%E7%AE%A1%E7%90%86%E3%82%A2%E3%83%97%E3%83%AA-calmo/id6753157576"}
+
+</div>
 
 ### 過去の登壇資料
 
@@ -199,27 +203,24 @@ DB ビジュアル化ツール [Liam ERD](https://liambx.com/) の立ち上げ�
 
 ### テックブログ
 
-|公開日|タイトル|
-|--|--|
-|2021/09/30|[Cloud Runで新規サービスを構築・運用するためにSREとして取り組んだこと - ZOZO TECH BLOG](https://techblog.zozo.com/entry/sre-work-for-cloudrun)|
-|2022/04/14|[FAANSにおけるCloud RunからGKE Autopilotへのリプレイス事例 - ZOZO TECH BLOG](https://techblog.zozo.com/entry/faans-replacement-to-gke-autopilot)|
-|2022/10/21|[Kubernetesネイティブなワークフローエンジンとは！FAANSでArgo Workflowsを導入した話 - ZOZO TECH BLOG](https://techblog.zozo.com/entry/faans-argo-workflows)|
-|2022/12/22|[AWS re:Invent 2022 参加レポート - ZOZO TECH BLOG](https://techblog.zozo.com/entry/aws-reinvent-2022#A-close-look-at-AWS-Fargate-and-AWS-App-Runner-CON406) (共著)|
-|2023/06/02|[RubyKaigi 2023参加レポート - ZOZO TECH BLOG](https://techblog.zozo.com/entry/rubykaigi2023) (共著)|
-|2024/10/30|[Kaigi on Rails 2024 協賛・参加レポート](https://tech.route06.co.jp/entry/2024/10/30/163841)|
-|2024/12/13|[Rails で挑むイベントソーシングと補償トランザクション: ローコードプラットフォームでの事例](https://tech.route06.co.jp/entry/2024/12/13/123547)|
-|2025/01/16|[Ruby パーサ Prism を活用して便利 Gem を作成してみた](https://tech.route06.co.jp/entry/2025/01/16/142231)|
-|2026/01/20|[アラートの目的から考える Sentry の運用ルールづくり](https://ai.acsim.app/articles/sentry-operation-introduction)|
-|2026/03/03|[RLSを実戦投入するための設計判断](https://ai.acsim.app/articles/rls-production-design-decisions)|
-|2026/03/25|[GitHub Release を使って開発者体験のよいリリースフローを作る](https://ai.acsim.app/articles/release-flow-github-release-driven)|
-|2026/04/28|[人間レビューはもう不要？ AI と人間のレビューの線引きを決めた話](https://ai.acsim.app/articles/introducing-self-merge-policy)|
+<div class="article-list">
+
+::article{url="https://techblog.zozo.com/entry/sre-work-for-cloudrun" title="Cloud Runで新規サービスを構築・運用するためにSREとして取り組んだこと - ZOZO TECH BLOG" date="2021-09-30"}
+::article{url="https://techblog.zozo.com/entry/faans-replacement-to-gke-autopilot" title="FAANSにおけるCloud RunからGKE Autopilotへのリプレイス事例 - ZOZO TECH BLOG" date="2022-04-14"}
+::article{url="https://techblog.zozo.com/entry/faans-argo-workflows" title="Kubernetesネイティブなワークフローエンジンとは！FAANSでArgo Workflowsを導入した話 - ZOZO TECH BLOG" date="2022-10-21"}
+::article{url="https://techblog.zozo.com/entry/aws-reinvent-2022#A-close-look-at-AWS-Fargate-and-AWS-App-Runner-CON406" title="AWS re:Invent 2022 参加レポート - ZOZO TECH BLOG" date="2022-12-22" credit="共著"}
+::article{url="https://techblog.zozo.com/entry/rubykaigi2023" title="RubyKaigi 2023参加レポート - ZOZO TECH BLOG" date="2023-06-02" credit="共著"}
+::article{url="https://tech.route06.co.jp/entry/2024/10/30/163841" title="Kaigi on Rails 2024 協賛・参加レポート" date="2024-10-30"}
+::article{url="https://tech.route06.co.jp/entry/2024/12/13/123547" title="Rails で挑むイベントソーシングと補償トランザクション: ローコードプラットフォームでの事例" date="2024-12-13"}
+::article{url="https://tech.route06.co.jp/entry/2025/01/16/142231" title="Ruby パーサ Prism を活用して便利 Gem を作成してみた" date="2025-01-16"}
+::article{url="https://ai.acsim.app/articles/sentry-operation-introduction" title="アラートの目的から考える Sentry の運用ルールづくり" date="2026-01-20"}
+::article{url="https://ai.acsim.app/articles/rls-production-design-decisions" title="RLSを実戦投入するための設計判断" date="2026-03-03"}
+::article{url="https://ai.acsim.app/articles/release-flow-github-release-driven" title="GitHub Release を使って開発者体験のよいリリースフローを作る" date="2026-03-25"}
+::article{url="https://ai.acsim.app/articles/introducing-self-merge-policy" title="人間レビューはもう不要？ AI と人間のレビューの線引きを決めた話" date="2026-04-28"}
+
+</div>
 
 ## 関連リンク
 
-- [GitHub](https://github.com/sasamuku)
-- [X](https://twitter.com/sasamuku)
-- [Blog](https://sasamuku.hatenablog.com/)
-- [note](https://note.com/sasamuku/)
-- [Qiita](https://qiita.com/sasamuku)
 - [取扱説明書](/instructions/)
 - [好む振る舞い](/behavior/)

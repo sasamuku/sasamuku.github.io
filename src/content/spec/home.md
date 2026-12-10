@@ -23,9 +23,10 @@
 
 <div class="article-grid">
 
-::article{url="https://ai.acsim.app/articles/introducing-self-merge-policy"}
-::article{url="https://tech.route06.co.jp/entry/2024/12/13/123547"}
-::article{url="https://techblog.zozo.com/entry/sre-work-for-cloudrun"}
+::article{url="https://ai.acsim.app/articles/introducing-self-merge-policy" title="人間レビューはもう不要？ AI と人間のレビューの線引きを決めた話" date="2026-04-28"}
+::article{url="https://ai.acsim.app/articles/rls-production-design-decisions" title="RLSを実戦投入するための設計判断" date="2026-03-03"}
+::article{url="https://tech.route06.co.jp/entry/2024/12/13/123547" title="Rails で挑むイベントソーシングと補償トランザクション: ローコードプラットフォームでの事例" date="2024-12-13"}
+::article{url="https://techblog.zozo.com/entry/sre-work-for-cloudrun" title="Cloud Runで新規サービスを構築・運用するためにSREとして取り組んだこと - ZOZO TECH BLOG" date="2021-09-30"}
 
 </div>
 
@@ -35,4 +36,4 @@ TypeScript、React、Next.js、Node.js、PostgreSQL、Supabase、Ruby、Rails、
 
 ## 関連リンク
 
-[GitHub](https://github.com/sasamuku)　[取扱説明書](/instructions/)　[好む振る舞い](/behavior/)
+[取扱説明書](/instructions/)　[好む振る舞い](/behavior/)

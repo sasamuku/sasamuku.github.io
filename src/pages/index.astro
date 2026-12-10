@@ -4,6 +4,7 @@ import { Image } from 'astro:assets'
 import Markdown from '@components/misc/Markdown.astro'
 import avatar from '../assets/images/avatar.png'
 import { profileConfig } from '@/config'
+import ProfileLinks from '@components/ProfileLinks.astro'
 import ProfileLayout from '@layouts/ProfileLayout.astro'
 
 const entry = await getEntry('spec', 'home')
@@ -12,8 +13,42 @@ const { Content } = await render(entry)
 ---
 <ProfileLayout title="プロフィール" description="Ryota Sasazawa のプロフィール、経歴、個人開発と技術記事。">
   <header class="intro identity" id="about">
-    <Image src={avatar} alt="" width={112} height={112} densities={[1, 2]} loading="eager" />
-    <h1 class="name">{profileConfig.name}</h1>
+    <Image draggable="false" src={avatar} alt="" width={112} height={112} densities={[1, 2]} loading="eager" />
+    <div>
+      <h1 class="name">@{profileConfig.handle}</h1>
+      <span class="profile-byline">{profileConfig.name}</span>
+    </div>
+    <ProfileLinks />
   </header>
   <Markdown class="overview"><Content /></Markdown>
 </ProfileLayout>
+
+<script>
+  const card = document.querySelector<HTMLElement>('.identity')!
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let bounds: DOMRect | undefined
+
+  function tilt(event: PointerEvent) {
+    if (!bounds || !card.hasPointerCapture(event.pointerId)) return
+    const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width))
+    const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height))
+    card.style.setProperty('--tilt-x', (0.5 - y) * 22 + 'deg')
+    card.style.setProperty('--tilt-y', (x - 0.5) * 26 + 'deg')
+    card.style.setProperty('--shine-x', x * 100 + '%')
+    card.style.setProperty('--shine-y', y * 100 + '%')
+  }
+
+  card.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || reducedMotion.matches ||
+        (event.target instanceof Element && event.target.closest('a'))) return
+    bounds = card.getBoundingClientRect()
+    card.setPointerCapture(event.pointerId)
+    card.classList.add('is-held')
+    tilt(event)
+  })
+  card.addEventListener('pointermove', tilt)
+  card.addEventListener('lostpointercapture', () => {
+    bounds = undefined
+    card.classList.remove('is-held')
+  })
+</script>
