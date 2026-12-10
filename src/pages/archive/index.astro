@@ -1,11 +1,9 @@
 ---
 import ArchivePanel from '@components/ArchivePanel.astro'
-import I18nKey from '@i18n/i18nKey'
-import { i18n } from '@i18n/translation'
 import ProfileLayout from '@layouts/ProfileLayout.astro'
 ---
 
-<ProfileLayout title={i18n(I18nKey.archive)}>
+<ProfileLayout title="アーカイブ">
     <header class="intro"><h1>アーカイブ</h1></header>
     <ArchivePanel></ArchivePanel>
 </ProfileLayout>

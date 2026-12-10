@@ -1,6 +1,7 @@
-import { siteConfig } from '@/config'
 import { getSortedPosts } from '@utils/content-utils'
+import { getPostUrlBySlug } from '@utils/url-utils'
 import type { APIRoute } from 'astro'
+import { siteConfig } from '@/config'
 
 export const GET: APIRoute = async ({ site }) => {
   const siteUrl = site ?? new URL('https://sasamuku.github.io')
@@ -25,7 +26,7 @@ export const GET: APIRoute = async ({ site }) => {
     lines.push('', '## Blog Posts', '')
     for (const post of posts) {
       lines.push(
-        `- [${post.data.title}](${new URL(`/posts/${post.id}/`, siteUrl).href})`,
+        `- [${post.data.title}](${new URL(getPostUrlBySlug(post.id), siteUrl).href})`,
       )
     }
   }

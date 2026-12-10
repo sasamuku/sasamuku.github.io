@@ -1,6 +1,3 @@
-import i18nKey from '@i18n/i18nKey'
-import { i18n } from '@i18n/translation'
-
 export function pathsEqual(path1: string, path2: string) {
   const normalizedPath1 = path1.replace(/^\/|\/$/g, '').toLowerCase()
   const normalizedPath2 = path2.replace(/^\/|\/$/g, '').toLowerCase()
@@ -13,21 +10,37 @@ function joinUrl(...parts: string[]): string {
 }
 
 export function getPostUrlBySlug(slug: string): string {
-  return url(`/posts/${slug}/`)
+  return url(`/posts/${slug.split('/').map(encodeURIComponent).join('/')}/`)
+}
+
+export function getArchiveSlug(name: string, reserved = false): string {
+  if (
+    !reserved &&
+    !/[\\/?#%]/.test(name) &&
+    !/^\.+$/.test(name) &&
+    !name.startsWith('~')
+  ) {
+    return name
+  }
+  return `~${Array.from(new TextEncoder().encode(name), byte => byte.toString(16).padStart(2, '0')).join('')}`
+}
+
+export function getTagUrl(tag: string): string {
+  return url(`/archive/tag/${encodeURIComponent(getArchiveSlug(tag))}/`)
+}
+
+export function getCategorySlug(category: string): string {
+  if (!category) return 'uncategorized'
+  return getArchiveSlug(
+    category,
+    ['uncategorized', 'カテゴリなし', 'Uncategorized'].includes(category),
+  )
 }
 
 export function getCategoryUrl(category: string): string {
-  if (category === i18n(i18nKey.uncategorized))
-    return url('/archive/category/uncategorized/')
-  return url(`/archive/category/${category}/`)
-}
-
-export function getDir(path: string): string {
-  const lastSlashIndex = path.lastIndexOf('/')
-  if (lastSlashIndex < 0) {
-    return '/'
-  }
-  return path.substring(0, lastSlashIndex + 1)
+  return url(
+    `/archive/category/${encodeURIComponent(getCategorySlug(category))}/`,
+  )
 }
 
 export function url(path: string) {

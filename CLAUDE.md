@@ -1,88 +1,41 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Claude Code when working in this repository.
 
 ## Project Overview
 
-This is a personal website/blog built with Astro 4, featuring:
-- Static site generation with Astro
-- Svelte components for interactive elements
-- Tailwind CSS for styling
-- TypeScript for type safety
-- Multi-language support (Japanese/English)
-- Full-text search with Pagefind
-- Markdown content management with custom plugins
+A personal website and blog built with Astro 7 and TypeScript. Astro components and plain CSS provide the interface; browser scripts handle search, code copying, and profile interactions. Production builds include Pagefind full-text search.
 
-## Essential Commands
+## Commands
 
 ```bash
-# Development
-pnpm dev           # Start development server at localhost:4321
-pnpm preview       # Preview production build
-
-# Build & Deploy
-pnpm build         # Build for production (includes Pagefind indexing)
-
-# Content Management
-pnpm new-post -- <filename>  # Create new blog post with frontmatter
-
-# Code Quality
-pnpm fmt           # Format code with Biome
-pnpm lint          # Lint and auto-fix with Biome
-pnpm type-check    # TypeScript type checking
+pnpm dev           # Start the development server at localhost:4321
+pnpm preview       # Preview the production build
+pnpm build         # Build the site and Pagefind index
+pnpm new-post -- <filename>  # Create a Markdown post with frontmatter
+pnpm fmt           # Format src with Biome
+pnpm lint          # Check src with Biome
+pnpm type-check    # Run Astro sync, TypeScript, and Astro component checks
 ```
 
-## Architecture & Structure
+## Structure
 
-### Content System
-- Blog posts live in `src/content/posts/` as Markdown files
-- Static pages (resume, behavior, instructions) in `src/content/spec/`
-- Content schema defined in `src/content/config.ts` using Astro's content collections
-- Frontmatter configuration in `frontmatter.json` for content editing tools
-
-### Component Architecture
-- **Astro Components** (`*.astro`): Static components for layout and structure
-- **Svelte Components** (`*.svelte`): Interactive features (theme switcher, search, display settings)
-- Layout hierarchy: `Layout.astro` → `MainGridLayout.astro` → Page components
-
-### Routing
-- Dynamic blog post routing via `src/pages/posts/[...slug].astro`
-- Archive pages with category/tag filtering in `src/pages/archive/`
-- Special pages (resume, behavior) have dedicated routes
-
-### Styling System
-- Tailwind CSS with custom configuration
-- PostCSS with nesting support
-- Stylus for extended markdown styles (`src/styles/markdown-extend.styl`)
-- Custom CSS modules for specific features (photoswipe, scrollbar, transitions)
-
-### Markdown Processing Pipeline
-Custom remark/rehype plugins in `src/plugins/`:
-- `remark-excerpt.js`: Generate post excerpts
-- `remark-reading-time.mjs`: Calculate reading time
-- `rehype-component-admonition.mjs`: GitHub-style admonitions
-- `rehype-component-github-card.mjs`: GitHub repository cards
-- Supports KaTeX math rendering and code syntax highlighting
-
-### Configuration
-- Site config in `src/config.ts` (title, profile, navigation, theme)
-- Build config in `astro.config.mjs`
-- TypeScript paths configured for clean imports (@components, @utils, etc.)
-- Biome for formatting/linting (replaces ESLint + Prettier)
-
-### Key Features Implementation
-- **Search**: Pagefind integration built during production build
-- **Theme Switching**: Svelte component with localStorage persistence
-- **i18n**: Translation system in `src/i18n/` with language files
-- **Page Transitions**: Swup.js for smooth navigation
-- **TOC**: Auto-generated table of contents for posts
+- `src/content/posts/`: Markdown blog posts.
+- `src/content/spec/`: Profile, resume, behavior, and instructions content.
+- `src/content.config.ts`: Astro content collection schemas and loaders.
+- `src/layouts/ProfileLayout.astro`: Shared page structure, metadata, navigation, search, and footer.
+- `src/components/`: Astro components for search, archives, Markdown, images, and profile links.
+- `src/styles/profile.css`: Site and rendered Markdown styles.
+- `src/pages/`: Profile and resume pages, archived post routes, RSS, robots, and LLM text endpoints.
+- `src/plugins/`: Markdown plugins for reading time, admonitions, timelines, and cards.
+- `src/config.ts`: Site metadata and profile configuration.
+- `astro.config.mjs`: Sitemap and Markdown processing configuration, including KaTeX and heading anchors.
+- `tools/astro-check/`: Isolated Astro component checker dependencies.
 
 ## Development Guidelines
 
-When modifying this codebase:
-1. Follow existing component patterns - check similar components first
-2. Use TypeScript path aliases (@components, @utils, etc.) for imports
-3. Maintain the existing Biome formatting rules (2 spaces, single quotes)
-4. Add new blog posts via `pnpm new-post` command for proper frontmatter
-5. Test builds with `pnpm build` to ensure Pagefind indexing works
-6. Verify type safety with `pnpm type-check` before committing
+- Follow existing Astro component and CSS patterns.
+- Use the TypeScript path aliases defined in `tsconfig.json`.
+- Preserve existing public page URLs when changing routes or content helpers.
+- Use `pnpm new-post` for new posts.
+- Run `pnpm type-check` and `pnpm build` after changes; verify search in the production preview because Pagefind is generated during the build.

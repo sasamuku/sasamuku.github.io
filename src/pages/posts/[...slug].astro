@@ -1,18 +1,29 @@
 ---
-import path from 'node:path'
-import { render, type CollectionEntry } from 'astro:content'
-import Markdown from '@components/misc/Markdown.astro'
+import { type CollectionEntry, render } from 'astro:content'
 import ImageWrapper from '@components/misc/ImageWrapper.astro'
+import Markdown from '@components/misc/Markdown.astro'
 import ProfileLayout from '@layouts/ProfileLayout.astro'
 import { getSortedPosts } from '@utils/content-utils'
-import { getCategoryUrl, getPostUrlBySlug, url } from '@utils/url-utils'
+import { getCategoryUrl, getPostUrlBySlug, getTagUrl, url } from '@utils/url-utils'
 import { licenseConfig, profileConfig, siteConfig } from '@/config'
 
 export async function getStaticPaths() {
-  return (await getSortedPosts()).map(entry => ({ params: { slug: entry.id }, props: { entry } }))
+  const posts = await getSortedPosts()
+  return posts.map((entry, index) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      next: index > 0 ? { slug: posts[index - 1].id, title: posts[index - 1].data.title } : undefined,
+      prev: index < posts.length - 1 ? { slug: posts[index + 1].id, title: posts[index + 1].data.title } : undefined,
+    },
+  }))
 }
-interface Props { entry: CollectionEntry<'posts'> }
-const { entry } = Astro.props
+interface Props {
+  entry: CollectionEntry<'posts'>
+  next?: { slug: string; title: string }
+  prev?: { slug: string; title: string }
+}
+const { entry, next, prev } = Astro.props
 const { Content, headings, remarkPluginFrontmatter } = await render(entry)
 const published = entry.data.published.toISOString().slice(0, 10)
 const jsonLd = {
@@ -34,16 +45,16 @@ const jsonLd = {
       </p>
       <nav class="post-tags" aria-label="記事の分類">
         {entry.data.category && <a href={getCategoryUrl(entry.data.category)}>{entry.data.category}</a>}
-        {entry.data.tags.map(tag => <a href={url(`/archive/tag/${tag}/`)}>#{tag}</a>)}
+        {entry.data.tags.map(tag => <a href={getTagUrl(tag)}>#{tag}</a>)}
       </nav>
     </header>
-    {entry.data.image && <ImageWrapper src={entry.data.image} basePath={path.dirname(entry.filePath?.replace(/^(?:.*\/)?src\//, '') || `content/posts/${entry.id}`)} class="post-cover" />}
+    {entry.data.image && <ImageWrapper src={entry.data.image} class="post-cover" />}
     {headings.some(heading => heading.depth === 2) && <details class="resume-toc"><summary>目次</summary><nav aria-label="記事の目次">{headings.filter(heading => heading.depth === 2).map(heading => <a href={`#${heading.slug}`}>{heading.text}</a>)}</nav></details>}
     <Markdown><Content /></Markdown>
     {licenseConfig.enable && <p class="post-license">{profileConfig.name} · <a href={licenseConfig.url}>{licenseConfig.name}</a></p>}
   </article>
   <nav class="post-navigation" aria-label="前後の記事">
-    {entry.data.nextSlug && <a href={getPostUrlBySlug(entry.data.nextSlug)}>← {entry.data.nextTitle}</a>}
-    {entry.data.prevSlug && <a href={getPostUrlBySlug(entry.data.prevSlug)}>{entry.data.prevTitle} →</a>}
+    {next?.slug && <a href={getPostUrlBySlug(next?.slug)}>← {next.title}</a>}
+    {prev?.slug && <a href={getPostUrlBySlug(prev?.slug)}>{prev.title} →</a>}
   </nav>
 </ProfileLayout>

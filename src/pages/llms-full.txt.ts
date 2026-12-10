@@ -1,17 +1,7 @@
-import { siteConfig } from '@/config'
+import { getEntry } from 'astro:content'
 import { getSortedPosts } from '@utils/content-utils'
 import type { APIRoute } from 'astro'
-
-const specFiles = import.meta.glob<string>('../content/spec/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-})
-
-function getSpecContent(filename: string): string | null {
-  const key = `../content/spec/${filename}`
-  return specFiles[key] ?? null
-}
+import { siteConfig } from '@/config'
 
 export const GET: APIRoute = async ({ site }) => {
   const siteUrl = site ?? new URL('https://sasamuku.github.io')
@@ -26,13 +16,14 @@ export const GET: APIRoute = async ({ site }) => {
   ]
 
   const specPages = [
-    { file: 'resume.md', title: 'Resume' },
-    { file: 'instructions.md', title: 'Instructions' },
-    { file: 'behavior.md', title: 'Behavior' },
+    { id: 'home', title: 'Home' },
+    { id: 'resume', title: 'Resume' },
+    { id: 'instructions', title: 'Instructions' },
+    { id: 'behavior', title: 'Behavior' },
   ]
 
   for (const page of specPages) {
-    const content = getSpecContent(page.file)
+    const content = (await getEntry('spec', page.id))?.body
     if (content) {
       sections.push('', '---', '', `## ${page.title}`, '', content)
     }

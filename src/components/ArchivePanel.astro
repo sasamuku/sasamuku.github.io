@@ -1,15 +1,13 @@
 ---
-import I18nKey from '@i18n/i18nKey'
-import { i18n } from '@i18n/translation'
-import { UNCATEGORIZED } from '@constants/constants'
-import { getSortedPosts, getCategoryList, getTagList } from '@utils/content-utils'
-import { getPostUrlBySlug, getCategoryUrl, url } from '@utils/url-utils'
+import { uncategorizedLabel } from '@i18n/translation'
+import { getCategoryList, getSortedPosts, getTagList } from '@utils/content-utils'
+import { getCategoryUrl, getPostUrlBySlug, getTagUrl, url } from '@utils/url-utils'
 
 interface Props { tags?: string[]; categories?: string[] }
 const { tags = [], categories = [] } = Astro.props
 const posts = (await getSortedPosts()).filter(post =>
   (!tags.length || post.data.tags.some(tag => tags.includes(tag))) &&
-  (!categories.length || categories.includes(post.data.category || UNCATEGORIZED)),
+  (!categories.length || categories.includes(post.data.category)),
 )
 const years = [...new Set(posts.map(post => post.data.published.getFullYear()))]
 const tagList = await getTagList()
@@ -17,8 +15,8 @@ const categoryList = await getCategoryList()
 ---
 <nav class="archive-filters" aria-label="記事の絞り込み">
   <a href={url('/archive/')} aria-current={!tags.length && !categories.length ? 'page' : undefined}>すべて</a>
-  {categoryList.map(category => <a href={getCategoryUrl(category.name)} aria-current={categories.includes(category.name === i18n(I18nKey.uncategorized) ? UNCATEGORIZED : category.name) ? 'page' : undefined}>{category.name} ({category.count})</a>)}
-  {tagList.map(tag => <a href={url(`/archive/tag/${tag.name}/`)} aria-current={tags.includes(tag.name) ? 'page' : undefined}>#{tag.name} ({tag.count})</a>)}
+  {categoryList.map(category => <a href={getCategoryUrl(category.name)} aria-current={categories.includes(category.name) ? 'page' : undefined}>{category.name || uncategorizedLabel} ({category.count})</a>)}
+  {tagList.map(tag => <a href={getTagUrl(tag.name)} aria-current={tags.includes(tag.name) ? 'page' : undefined}>#{tag.name} ({tag.count})</a>)}
 </nav>
 {posts.length === 0 && <p class="empty-state">公開記事はまだありません。</p>}
 {years.map(year => <section class="archive-year">

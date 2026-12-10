@@ -55,14 +55,13 @@ export async function fetchOgp(url) {
   /** @type {{title: string, description: string, image: string, siteName: string}} */
   let result = { title: '', description: '', image: '', siteName: '' }
 
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
   try {
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
     const res = await fetch(url, {
       signal: controller.signal,
       headers: { 'user-agent': 'sasamuku.github.io build/ogp-fetcher' },
     })
-    clearTimeout(timer)
 
     if (res.ok) {
       const html = await res.text()
@@ -81,6 +80,8 @@ export async function fetchOgp(url) {
     }
   } catch (err) {
     console.warn(`[OGP] failed for ${url}: ${err.message}`)
+  } finally {
+    clearTimeout(timer)
   }
 
   if (result.image) {
@@ -139,14 +140,13 @@ export async function fetchAppMeta(url) {
     return result
   }
 
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
   try {
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
     const res = await fetch(
       `https://itunes.apple.com/lookup?id=${id}&country=jp`,
       { signal: controller.signal },
     )
-    clearTimeout(timer)
 
     if (res.ok) {
       const data = await res.json()
@@ -164,6 +164,8 @@ export async function fetchAppMeta(url) {
     }
   } catch (err) {
     console.warn(`[APP] failed for id ${id}: ${err.message}`)
+  } finally {
+    clearTimeout(timer)
   }
 
   appCache.set(url, result)

@@ -11,11 +11,9 @@ import remarkMath from 'remark-math'
 import remarkSectionize from 'remark-sectionize'
 import { AdmonitionComponent } from './src/plugins/rehype-component-admonition.mjs'
 import { ArticleCardComponent } from './src/plugins/rehype-component-article-card.mjs'
-import { GithubCardComponent } from './src/plugins/rehype-component-github-card.mjs'
 import { ProductCardComponent } from './src/plugins/rehype-component-product-card.mjs'
 import { TimelineComponent } from './src/plugins/rehype-component-timeline.mjs'
 import { parseDirectiveNode } from './src/plugins/remark-directive-rehype.js'
-import { remarkExcerpt } from './src/plugins/remark-excerpt.js'
 import { remarkFetchOgp } from './src/plugins/remark-fetch-ogp.mjs'
 import { remarkReadingTime } from './src/plugins/remark-reading-time.mjs'
 
@@ -29,7 +27,6 @@ export default defineConfig({
       remarkPlugins: [
         remarkMath,
         remarkReadingTime,
-        remarkExcerpt,
         remarkGithubAdmonitionsToDirectives,
         remarkDirective,
         remarkFetchOgp,
@@ -43,7 +40,6 @@ export default defineConfig({
           rehypeComponents,
           {
             components: {
-              github: GithubCardComponent,
               timeline: TimelineComponent,
               product: ProductCardComponent,
               article: ArticleCardComponent,
