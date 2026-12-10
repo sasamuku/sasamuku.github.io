@@ -8,7 +8,7 @@
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
-    "type-check": "astro check",
+    "type-check": "astro sync && tsc --noEmit && pnpm --dir tools/astro-check exec astro-check --root ../..",
     "new-post": "node scripts/new-post.js",
     "fmt": "biome format --write ./src",
     "lint": "biome check --write ./src",
@@ -38,12 +38,11 @@
     "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "^2.6.10",
     "@types/markdown-it": "^14.2.0",
     "@types/mdast": "^4.0.4",
     "@types/sanitize-html": "^2.16.2",
-    "typescript": "6.0.3"
+    "typescript": "7.0.2"
   },
   "packageManager": "pnpm@12.28.0",
   "engines": {
